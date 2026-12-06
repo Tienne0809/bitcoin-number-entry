@@ -10,18 +10,36 @@ constant, so every run writes byte-identical output.
 
 import os
 
-ENTRY = (
-    "Bitcoin $41,800 at 00:00 UTC on 8 December 2026. "
+PRICE_CALL = "Bitcoin $41,800 at 00:00 UTC on 8 December 2026."
+
+REASON_OPENING = (
     "After a 28% slide in a week to $43,100, desks de-risk into the "
+)
+
+REASON_TAIL = (
     "Dec 9 FOMC decision, a 25bp hike at ~90% odds, so bids thin and "
     "price gives back another leg."
 )
 
+REASON = REASON_OPENING + REASON_TAIL
+
+
+def build_entry() -> str:
+    """Assemble the full entry text from its headline and reasoning parts."""
+    return " ".join([PRICE_CALL, REASON])
+
+
+ENTRY = build_entry()
+
+
+def write_entry(path: str, text: str) -> None:
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(text)
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
-        f.write(ENTRY)
+    write_entry("/output/entry.txt", build_entry())
 
 
 if __name__ == "__main__":
